@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const Hero = () => (
-  <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+  <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-16">
     <div className="absolute inset-0">
       <img src={heroBg} alt="" className="w-full h-full object-cover opacity-40" />
       <div className="absolute inset-0" style={{ background: "var(--hero-gradient)" }} />

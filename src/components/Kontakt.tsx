@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin } from "lucide-react";
 
 const Kontakt = () => (
-  <section id="kontakt" className="py-24 px-6" style={{ background: "var(--section-gradient)" }}>
-    <div className="max-w-3xl mx-auto text-center">
+  <section id="kontakt" className="min-h-[100svh] flex items-center py-24 px-6" style={{ background: "var(--section-gradient)" }}>
+    <div className="w-full max-w-3xl mx-auto text-center">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
