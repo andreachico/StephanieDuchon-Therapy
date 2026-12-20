@@ -10,8 +10,8 @@ const topics = [
 ];
 
 const Schwerpunkte = () => (
-  <section id="schwerpunkte" className="py-24 px-6" style={{ background: "var(--section-gradient)" }}>
-    <div className="max-w-4xl mx-auto">
+  <section id="schwerpunkte" className="min-h-[100svh] flex items-center py-24 px-6" style={{ background: "var(--section-gradient)" }}>
+    <div className="w-full max-w-4xl mx-auto">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
