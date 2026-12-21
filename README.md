@@ -46,6 +46,10 @@ The contact section uses phone and email links; there is no contact form or back
 
 ## Deployment
 
-For a static hosting provider, use `npm install` as the install command, `npm run build` as the build command, and `dist` as the output directory. Deploy the branch containing the intended changes. The build output is generated and does not need to be committed.
+This project is configured for **Cloudflare Workers Static Assets**. The Wrangler configuration builds the Vite site into `dist/` and enables SPA fallback for React Router routes. To deploy manually, authenticate Wrangler with Cloudflare and run `npx wrangler deploy`.
 
-The current Vite configuration assumes the site is hosted at the root of a domain. If deploying under a subpath, configure Vite's `base` and the router accordingly. For client-side routes, configure the host to serve `index.html` as a fallback.
+For Git-based deployments, connect this repository to the existing `stephanieduchon-therapy` Worker in Cloudflare Workers Builds. Use `npx wrangler deploy` as the deploy command and leave the separate Workers Builds build command empty; Wrangler runs `npm run build` from `wrangler.jsonc` before deploying. Do not configure both build steps, or the site will be built twice.
+
+After the domain `stephanieduchon.de` is active in the same Cloudflare account, add it as a Custom Domain for the Worker in **Workers & Pages → stephanieduchon-therapy → Settings → Domains & Routes**. Add `www.stephanieduchon.de` separately if it should also serve the site. If the domain is registered at another registrar, point its nameservers to Cloudflare first. Review and preserve any existing DNS records you still need before changing nameservers.
+
+The build output is generated and should not be committed.
