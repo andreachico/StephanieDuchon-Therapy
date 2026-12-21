@@ -7,7 +7,7 @@ const Kontakt = () => (
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6 }}
         className="text-4xl md:text-5xl font-heading font-medium text-foreground mb-12"
       >
@@ -16,7 +16,7 @@ const Kontakt = () => (
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6, delay: 0.15 }}
         className="grid md:grid-cols-3 gap-8"
       >

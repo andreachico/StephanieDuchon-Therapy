@@ -24,7 +24,7 @@ const Methoden = () => (
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6 }}
         className="text-4xl md:text-5xl font-heading font-medium text-foreground text-center mb-4"
       >
@@ -33,7 +33,7 @@ const Methoden = () => (
       <motion.p
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="text-center text-muted-foreground font-body mb-16 max-w-2xl mx-auto"
       >
@@ -46,7 +46,7 @@ const Methoden = () => (
             custom={i}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             variants={fadeIn}
             className="p-6 rounded-sm bg-card border border-border hover:border-primary/30 transition-colors"
           >

@@ -6,10 +6,10 @@ import Schwerpunkte from "@/components/Schwerpunkte";
 import UeberMich from "@/components/UeberMich";
 import Kontakt from "@/components/Kontakt";
 import Footer from "@/components/Footer";
-import { useSectionScroll } from "@/hooks/use-section-scroll";
+import { useSectionLinks } from "@/hooks/use-section-scroll";
 
 const Index = () => {
-  useSectionScroll();
+  useSectionLinks();
 
   return (
     <MotionConfig reducedMotion="user">

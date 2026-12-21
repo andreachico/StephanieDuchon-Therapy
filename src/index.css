@@ -70,11 +70,6 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
-    overscroll-behavior-y: none;
-  }
-
-  html {
-    overscroll-behavior-y: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -88,12 +83,3 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  html.section-sliding {
-    scroll-behavior: auto;
-  }
-}

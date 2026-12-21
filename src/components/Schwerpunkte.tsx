@@ -15,7 +15,7 @@ const Schwerpunkte = () => (
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6 }}
         className="text-4xl md:text-5xl font-heading font-medium text-foreground text-center mb-4"
       >
@@ -24,7 +24,7 @@ const Schwerpunkte = () => (
       <motion.p
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="text-center text-muted-foreground font-body mb-16 max-w-2xl mx-auto leading-relaxed"
       >
@@ -36,7 +36,7 @@ const Schwerpunkte = () => (
             key={topic}
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="flex items-start gap-4 p-5 bg-background/60 rounded-sm border border-border"
           >
