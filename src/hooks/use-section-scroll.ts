@@ -1,137 +1,207 @@
 import { useEffect } from "react";
 
-const SETTLE_DELAY = 140;
-const SLIDE_DURATION = 850;
+const SLIDE_DURATION = 900;
+const WHEEL_THRESHOLD = 8;
+const TOUCH_THRESHOLD = 24;
+const INPUT_COOLDOWN = 350;
 
 export function useSectionScroll() {
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let frame: number | undefined;
-    let pointerDown = false;
-    let animating = false;
-    let gestureStart: number | undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animationFrame: number | undefined;
+    let isAnimating = false;
+    let inputCooldown: ReturnType<typeof setTimeout> | undefined;
+    let wheelResetTimer: ReturnType<typeof setTimeout> | undefined;
+    let anchorNavigationTimer: ReturnType<typeof setTimeout> | undefined;
+    let anchorNavigationTarget: HTMLElement | null = null;
+    let accumulatedWheelDelta = 0;
+    let touchStart: { x: number; y: number } | undefined;
+    let touchHandled = false;
 
-    const cancelSlide = () => {
-      clearTimeout(timer);
-      if (frame !== undefined) cancelAnimationFrame(frame);
-      frame = undefined;
-      animating = false;
+    const getTargets = () => [
+      ...document.querySelectorAll<HTMLElement>(".page-sections > section"),
+      ...Array.from(document.querySelectorAll<HTMLElement>(".page-footer")),
+    ];
+
+    const cancelAnimation = () => {
+      if (animationFrame !== undefined) cancelAnimationFrame(animationFrame);
+      animationFrame = undefined;
+      isAnimating = false;
       document.documentElement.classList.remove("section-sliding");
     };
 
-    const settle = () => {
-      if (motionPreference.matches || pointerDown || gestureStart === undefined) return;
-      const startY = gestureStart;
-      gestureStart = undefined;
-      // Avoid moving keyboard focus out of view while navigating controls.
-      if (document.activeElement !== document.body && document.activeElement?.matches(":focus-visible")) return;
+    const navigateOneSection = (direction: 1 | -1) => {
+      if (isAnimating) return;
 
-      const sections = Array.from(document.querySelectorAll<HTMLElement>(".page-sections > section"));
-      if (sections.length === 0) return;
-      const scrollY = window.scrollY;
-      const distance = scrollY - startY;
-      if (Math.abs(distance) < 1) return;
-      const viewportHeight = window.innerHeight;
-      const bounds = sections.map((section) => ({
-        top: section.getBoundingClientRect().top + scrollY,
-        height: section.offsetHeight,
-      }));
+      const targets = getTargets();
+      if (!targets.length) return;
 
-      const currentIndex = bounds.reduce((index, section, i) =>
-        section.top <= startY + 1 ? i : index, 0);
-      const current = bounds[currentIndex];
-      const lastReadablePosition = current.top + current.height - viewportHeight;
+      const currentY = Math.max(0, window.scrollY);
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const currentIndex = maxScrollY - currentY <= 1
+        ? targets.length - 1
+        : targets.reduce((nearest, target, index) => {
+        const nearestDistance = Math.abs(targets[nearest].getBoundingClientRect().top);
+        const distance = Math.abs(target.getBoundingClientRect().top);
+        return distance < nearestDistance ? index : nearest;
+      }, 0);
+      const nextIndex = currentIndex + direction;
+      if (nextIndex < 0 || nextIndex >= targets.length) return;
 
-      // Allow scrolling through content that is taller than the viewport.
-      if (current.height > viewportHeight && scrollY > current.top && scrollY < lastReadablePosition) return;
+      const targetY = Math.min(
+        Math.max(0, targets[nextIndex].getBoundingClientRect().top + currentY),
+        maxScrollY,
+      );
+      if (Math.abs(targetY - currentY) < 1) return;
 
-      let target: number;
-      if (distance > 0) {
-        target = bounds[currentIndex + 1]?.top ?? document.documentElement.scrollHeight - viewportHeight;
-      } else {
-        target = startY > current.top + 1 ? current.top : bounds[Math.max(0, currentIndex - 1)].top;
+      if (reducedMotion.matches) {
+        window.scrollTo(0, targetY);
+        return;
       }
-      if (Math.abs(target - scrollY) < 1) return;
 
-      animating = true;
+      isAnimating = true;
       document.documentElement.classList.add("section-sliding");
-      let start: number | undefined;
-      const slide = (time: number) => {
-        start ??= time;
-        const progress = Math.min((time - start) / SLIDE_DURATION, 1);
-        const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
-        window.scrollTo(0, scrollY + (target - scrollY) * eased);
+      let startTime: number | undefined;
+      const animate = (time: number) => {
+        startTime ??= time;
+        const progress = Math.min((time - startTime) / SLIDE_DURATION, 1);
+        const eased = progress < 0.5
+          ? 4 * progress ** 3
+          : 1 - (-2 * progress + 2) ** 3 / 2;
+        window.scrollTo(0, currentY + (targetY - currentY) * eased);
+
         if (progress < 1) {
-          frame = requestAnimationFrame(slide);
+          animationFrame = requestAnimationFrame(animate);
         } else {
-          frame = undefined;
-          animating = false;
+          animationFrame = undefined;
           document.documentElement.classList.remove("section-sliding");
+          inputCooldown = setTimeout(() => {
+            isAnimating = false;
+          }, INPUT_COOLDOWN);
         }
       };
-      frame = requestAnimationFrame(slide);
+
+      animationFrame = requestAnimationFrame(animate);
     };
 
-    const scheduleSettle = () => {
-      if (animating || motionPreference.matches || gestureStart === undefined) return;
-      clearTimeout(timer);
-      timer = setTimeout(settle, SETTLE_DELAY);
+    const finishAnchorNavigation = () => {
+      clearTimeout(anchorNavigationTimer);
+      anchorNavigationTimer = undefined;
+      anchorNavigationTarget = null;
     };
-    const beginGesture = () => {
-      if (!motionPreference.matches && gestureStart === undefined) gestureStart = window.scrollY;
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      pointerDown = true;
-      cancelSlide();
-      gestureStart = undefined;
-      if (event.pointerType === "touch" || event.pointerType === "pen") beginGesture();
-    };
-    const onPointerUp = () => {
-      pointerDown = false;
-      scheduleSettle();
-    };
+
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.deltaY === 0) return;
-      cancelSlide();
-      beginGesture();
-      scheduleSettle();
-    };
-    const onTouchStart = () => {
-      cancelSlide();
-      beginGesture();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      cancelSlide();
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) {
-        beginGesture();
-        scheduleSettle();
+      event.preventDefault();
+      if (anchorNavigationTarget) return;
+      if (isAnimating) return;
+
+      accumulatedWheelDelta += event.deltaY;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        accumulatedWheelDelta = 0;
+      }, 120);
+
+      if (Math.abs(accumulatedWheelDelta) >= WHEEL_THRESHOLD) {
+        const direction = accumulatedWheelDelta > 0 ? 1 : -1;
+        accumulatedWheelDelta = 0;
+        clearTimeout(wheelResetTimer);
+        navigateOneSection(direction);
       }
     };
-    const onMotionChange = () => {
-      cancelSlide();
-      gestureStart = undefined;
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (anchorNavigationTarget) finishAnchorNavigation();
+      const touch = event.touches[0];
+      if (!touch) return;
+      touchStart = { x: touch.clientX, y: touch.clientY };
+      touchHandled = false;
     };
 
-    window.addEventListener("scroll", scheduleSettle, { passive: true });
-    window.addEventListener("wheel", onWheel, { passive: true });
+    const onTouchMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch || !touchStart || touchHandled) return;
+
+      const deltaX = touch.clientX - touchStart.x;
+      const deltaY = touch.clientY - touchStart.y;
+      if (Math.abs(deltaY) < TOUCH_THRESHOLD || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+
+      // Take over vertical swipes entirely, including at the page edges, so
+      // native mobile rubber-band bounce can never trigger a false section jump.
+      event.preventDefault();
+      touchHandled = true;
+      if (!isAnimating) navigateOneSection(deltaY < 0 ? 1 : -1);
+    };
+
+    const onTouchEnd = () => {
+      touchStart = undefined;
+      touchHandled = false;
+    };
+
+    const onAnchorClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      const targetId = anchor?.hash.slice(1);
+      if (!targetId) return;
+      const target = document.getElementById(decodeURIComponent(targetId));
+      if (!target) return;
+
+      event.preventDefault();
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      finishAnchorNavigation();
+      anchorNavigationTarget = target;
+      anchorNavigationTimer = setTimeout(finishAnchorNavigation, 3000);
+      clearTimeout(inputCooldown);
+      cancelAnimation();
+      isAnimating = false;
+      target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    };
+
+    const onScrollEnd = () => {
+      if (!anchorNavigationTarget) return;
+      const targetTop = anchorNavigationTarget.getBoundingClientRect().top;
+      if (Math.abs(targetTop) <= 2) finishAnchorNavigation();
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) return;
+
+      const direction = ["ArrowDown", "PageDown"].includes(event.key)
+        ? 1
+        : ["ArrowUp", "PageUp"].includes(event.key)
+          ? -1
+          : 0;
+      if (!direction) return;
+
+      event.preventDefault();
+      if (anchorNavigationTarget) finishAnchorNavigation();
+      navigateOneSection(direction);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointerup", onPointerUp);
-    window.addEventListener("pointercancel", onPointerUp);
-    motionPreference.addEventListener("change", onMotionChange);
+    document.addEventListener("click", onAnchorClick);
 
     return () => {
-      cancelSlide();
-      window.removeEventListener("scroll", scheduleSettle);
+      cancelAnimation();
+      clearTimeout(inputCooldown);
+      clearTimeout(wheelResetTimer);
+      clearTimeout(anchorNavigationTimer);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      window.removeEventListener("scrollend", onScrollEnd);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      motionPreference.removeEventListener("change", onMotionChange);
+      document.removeEventListener("click", onAnchorClick);
     };
   }, []);
 }

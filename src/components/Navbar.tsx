@@ -15,7 +15,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="font-heading text-xl font-medium text-foreground">
+        <a href="#top" className="font-heading text-xl font-medium text-foreground">
           Stephanie Duchon
         </a>
         <div className="hidden md:flex gap-8">
