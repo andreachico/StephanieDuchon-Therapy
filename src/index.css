@@ -82,3 +82,13 @@
     text-wrap: balance;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html.section-sliding {
+    scroll-behavior: auto;
+  }
+}
