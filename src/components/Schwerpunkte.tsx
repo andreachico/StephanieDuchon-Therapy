@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 
 const topics = [
   "Bindungs- und Entwicklungstrauma",
-  "Komplexes Trauma",
-  "Verarbeitung belastender Erlebnisse aus der Vergangenheit und der Gegenwart, Monotrauma",
+  "Verarbeitung belastender Erlebnisse aus der Vergangenheit und der Gegenwart",
   "Heilende Arbeit mit inneren Anteilen und Innere-Kind-Arbeit",
   "Partnerschafts- und Beziehungsprobleme",
   "Ängste verschiedenster Art",

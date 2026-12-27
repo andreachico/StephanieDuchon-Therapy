@@ -50,7 +50,7 @@ const UeberMich = () => (
           </li>
           <li className="flex items-start gap-2">
             <span className="text-primary mt-1">—</span>
-            Fort- und Weiterbildungen zum Thema transgenerationale Traumatisierung (THZ München, Heike Gattnar, Ina Konrad - Schiener etc.)
+            Fort- und Weiterbildungen zum Thema transgenerationale Traumatisierung (THZ München, Heike Gattnar u.a.)
           </li>
           <li className="flex items-start gap-2">
             <span className="text-primary mt-1">—</span>
