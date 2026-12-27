@@ -10,12 +10,14 @@ const fadeIn = {
 };
 
 const methods = [
+  "Ganzheitliche Traumatherapie",
+  "Traumasensible Gesprächstherapie",
+  "Nervensystem-Regulierung",
   "EMDR / Traumatherapie",
   "Systemische Bild-, Gestalt- und Traumatherapie",
   "Innere Kindarbeit mit Ego-State-Therapie",
-  "Traumasensible Gesprächstherapie",
-  "Pränatale Therapie / Metamorphose",
-  "Nervensystem-Regulierung",
+  "Somatic Experiencing",
+  "Pränatale Therapie / Metamorphose"
 ];
 
 const Methoden = () => (
@@ -37,7 +39,6 @@ const Methoden = () => (
         transition={{ duration: 0.6, delay: 0.2 }}
         className="text-center text-muted-foreground font-body mb-16 max-w-2xl mx-auto"
       >
-        Meine therapeutischen Methoden sind darauf ausgerichtet, Sie individuell und in Ihrem eigenen Tempo zu begleiten.
       </motion.p>
       <div className="grid md:grid-cols-2 gap-4">
         {methods.map((method, i) => (
@@ -51,7 +52,7 @@ const Methoden = () => (
             className="p-6 rounded-sm bg-card border border-border hover:border-primary/30 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <div className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />
+              <div className="w-2 h-2 rounded-full bg-[#48616A] flex-shrink-0" />
               <p className="font-body text-foreground">{method}</p>
             </div>
           </motion.div>

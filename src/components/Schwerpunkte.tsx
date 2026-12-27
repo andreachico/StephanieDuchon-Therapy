@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 
 const topics = [
+  "Bindungs- und Entwicklungstrauma",
+  "Komplexes Trauma",
+  "Verarbeitung belastender Erlebnisse aus der Vergangenheit und der Gegenwart, Monotrauma",
+  "Heilende Arbeit mit inneren Anteilen und Innere-Kind-Arbeit",
   "Partnerschafts- und Beziehungsprobleme",
-  "Ängste verschiedenster Art",
-  "Verarbeitung belastender Erlebnisse aus der Vergangenheit",
-  "Heilende Arbeit mit inneren Kindanteilen",
   "Prüfungsangst und Lernprobleme",
-  "Beratung bei ADS/ADHS und Autismusspektrum-Störungen",
+  "Ganzheitliche Beratung bei Neurodivergenz (ADS/ADHS und Autismusspektrum)",
 ];
 
 const Schwerpunkte = () => (
@@ -28,7 +29,6 @@ const Schwerpunkte = () => (
         transition={{ duration: 0.6, delay: 0.2 }}
         className="text-center text-muted-foreground font-body mb-16 max-w-2xl mx-auto leading-relaxed"
       >
-        Wichtig ist mir, meine Klient:innen dort abzuholen, wo sie gerade stehen, und ihren Heilungsweg individuell zu begleiten.
       </motion.p>
       <div className="space-y-4">
         {topics.map((topic, i) => (
@@ -40,7 +40,7 @@ const Schwerpunkte = () => (
             transition={{ duration: 0.5, delay: i * 0.08 }}
             className="flex items-start gap-4 p-5 bg-background/60 rounded-sm border border-border"
           >
-            <span className="text-primary font-heading text-2xl leading-none mt-0.5">✦</span>
+            <span className="text-[#48616A] font-heading text-2xl leading-none mt-0.5">✦</span>
             <p className="font-body text-foreground">{topic}</p>
           </motion.div>
         ))}

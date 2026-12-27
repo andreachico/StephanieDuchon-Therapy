@@ -52,7 +52,7 @@ const Hero = () => (
         transition={{ duration: 0.8, delay: 0.3 }}
         className="text-lg font-body font-light text-muted-foreground max-w-xl mx-auto leading-relaxed"
       >
-        Erwachsene, Kinder und Jugendliche wertschätzend und vertrauensvoll auf ihrem Weg begleiten.
+        Erwachsene und Jugendliche wertschätzend und vertrauensvoll auf ihrem Weg zu begleiten, ist mir ein großes Anliegen. Wichtig ist mir vor allem, meine Klient:innen dort abzuholen, wo sie in ihrer Entwicklung gerade stehen, sie in ihrem eigenen Tempo den nächsten Schritt gehen zu lassen und ihren Heilungsweg individuell zu begleiten.
       </motion.p>
       <motion.a
         href="#kontakt"

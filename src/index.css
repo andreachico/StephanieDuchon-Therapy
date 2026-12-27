@@ -15,7 +15,7 @@
     --popover: 40 33% 96%;
     --popover-foreground: 30 10% 20%;
 
-    --primary: 150 20% 42%;
+    --primary: 196 19% 35%;
     --primary-foreground: 40 33% 96%;
 
     --secondary: 40 25% 90%;
@@ -24,19 +24,19 @@
     --muted: 40 20% 92%;
     --muted-foreground: 30 8% 48%;
 
-    --accent: 150 15% 85%;
-    --accent-foreground: 150 20% 30%;
+    --accent: 196 15% 85%;
+    --accent-foreground: 196 19% 30%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 40 18% 86%;
     --input: 40 18% 86%;
-    --ring: 150 20% 42%;
+    --ring: 196 19% 35%;
 
     --radius: 0.5rem;
 
-    --hero-gradient: linear-gradient(180deg, hsl(150 20% 42% / 0.06) 0%, hsl(40 33% 96%) 100%);
+    --hero-gradient: linear-gradient(180deg, hsl(196 19% 35% / 0.06) 0%, hsl(40 33% 96%) 100%);
     --section-gradient: linear-gradient(180deg, hsl(40 33% 96%) 0%, hsl(40 30% 93%) 50%, hsl(40 33% 96%) 100%);
     --section-sage: 60 31% 94%;
 
@@ -49,17 +49,17 @@
     --foreground: 40 20% 90%;
     --card: 30 10% 14%;
     --card-foreground: 40 20% 90%;
-    --primary: 150 20% 50%;
+    --primary: 196 19% 50%;
     --primary-foreground: 30 10% 10%;
     --secondary: 30 10% 18%;
     --secondary-foreground: 40 20% 85%;
     --muted: 30 8% 18%;
     --muted-foreground: 40 10% 60%;
-    --accent: 150 15% 22%;
-    --accent-foreground: 150 20% 75%;
+    --accent: 196 15% 22%;
+    --accent-foreground: 196 19% 75%;
     --border: 30 8% 22%;
     --input: 30 8% 22%;
-    --ring: 150 20% 50%;
+    --ring: 196 19% 50%;
     --section-sage: 150 12% 13%;
   }
 }
