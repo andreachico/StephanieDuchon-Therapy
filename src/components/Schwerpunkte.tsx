@@ -6,7 +6,7 @@ const topics = [
   "Verarbeitung belastender Erlebnisse aus der Vergangenheit und der Gegenwart, Monotrauma",
   "Heilende Arbeit mit inneren Anteilen und Innere-Kind-Arbeit",
   "Partnerschafts- und Beziehungsprobleme",
-  "Prüfungsangst und Lernprobleme",
+  "Ängste verschiedenster Art",
   "Ganzheitliche Beratung bei Neurodivergenz (ADS/ADHS und Autismusspektrum)",
 ];
 

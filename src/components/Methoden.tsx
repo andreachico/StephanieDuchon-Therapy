@@ -12,7 +12,7 @@ const fadeIn = {
 const methods = [
   "Ganzheitliche Traumatherapie",
   "Traumasensible Gesprächstherapie",
-  "Nervensystem-Regulierung",
+  "Nervensystem-Regulation",
   "EMDR / Traumatherapie",
   "Systemische Bild-, Gestalt- und Traumatherapie",
   "Innere Kindarbeit mit Ego-State-Therapie",
