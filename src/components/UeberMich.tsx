@@ -1,17 +1,51 @@
 import { motion } from "framer-motion";
+import { BookOpen, MessagesSquare } from "lucide-react";
 
 const UeberMich = () => (
   <section id="ueber-mich" className="min-h-[100svh] flex items-center py-24 px-6">
     <div className="w-full max-w-6xl mx-auto grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-center gap-10 md:gap-16 lg:gap-20">
-      <div className="w-full max-w-md mx-auto md:max-w-none rounded-xl bg-[#48616A] p-3">
-        <img
-          src="/steffi.jpg"
-          alt="Stephanie Duchon, Heilpraktikerin für Psychotherapie"
-          className="w-full aspect-[4/5] object-cover object-top rounded-md"
-          loading="lazy"
-          width={1179}
-          height={1156}
-        />
+      <div className="flex flex-col gap-8">
+        <div className="w-full max-w-md mx-auto md:max-w-none rounded-xl bg-[#dce6d7] p-3">
+          <img
+            src="/steffi.jpg"
+            alt="Stephanie Duchon, Heilpraktikerin für Psychotherapie"
+            className="w-full aspect-[4/5] object-cover object-top rounded-md"
+            loading="lazy"
+            width={1179}
+            height={1156}
+          />
+        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="rounded-lg border border-[#d6dad4] bg-[#f0f0eb] p-6 font-body leading-relaxed"
+        >
+          <h3 className="mb-6 text-3xl font-heading font-medium text-foreground">
+            Supervision &amp; Lehre
+          </h3>
+          <div className="text-muted-foreground">
+            <div className="pb-6">
+              <div className="mb-3 flex items-center gap-3 text-[#48616a]">
+                <MessagesSquare aria-hidden="true" className="h-5 w-5" />
+                <h4 className="font-medium">Supervision</h4>
+              </div>
+              <p>
+                Ich begleite andere therapeutisch Arbeitende als Supervisorin zu den Themen ganzheitliche Traumatherapie und Nervensystem.
+              </p>
+            </div>
+            <div className="border-t border-[#d6dad4] pt-6">
+              <div className="mb-3 flex items-center gap-3 text-[#48616a]">
+                <BookOpen aria-hidden="true" className="h-5 w-5" />
+                <h4 className="font-medium">Lehrtätigkeit</h4>
+              </div>
+              <p>
+                Lehrauftrag am Forum Gilching für systemische Bild-, Gestalt- und Traumatherapie.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
       <div className="font-body text-muted-foreground leading-relaxed">
         <motion.h2
