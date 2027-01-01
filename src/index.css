@@ -38,7 +38,7 @@
 
     --hero-gradient: linear-gradient(180deg, hsl(196 19% 35% / 0.06) 0%, hsl(40 33% 96%) 100%);
     --section-gradient: linear-gradient(180deg, hsl(40 33% 96%) 0%, hsl(40 30% 93%) 50%, hsl(40 33% 96%) 100%);
-    --section-sage: 60 31% 94%;
+    --section-sage: 60 31% 92%;
 
     --font-heading: 'Cormorant Garamond', Georgia, serif;
     --font-body: 'Inter', system-ui, sans-serif;

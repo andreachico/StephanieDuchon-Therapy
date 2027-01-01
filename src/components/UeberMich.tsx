@@ -5,7 +5,7 @@ const UeberMich = () => (
   <section id="ueber-mich" className="min-h-[100svh] flex items-center py-24 px-6">
     <div className="w-full max-w-6xl mx-auto grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] items-center gap-10 md:gap-16 lg:gap-20">
       <div className="flex flex-col gap-8">
-        <div className="w-full max-w-md mx-auto md:max-w-none rounded-xl bg-[#dce6d7] p-3">
+        <div className="w-full max-w-md mx-auto md:max-w-none rounded-xl bg-primary p-3">
           <img
             src="/steffi.jpg"
             alt="Stephanie Duchon, Heilpraktikerin für Psychotherapie"
